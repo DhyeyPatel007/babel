@@ -481,6 +481,10 @@ def test_format_scientific():
     assert numbers.format_scientific(4234567, '##0.##E00', locale='en_US') == '4.23E06'
     assert numbers.format_scientific(42, '00000.000000E0000', locale='en_US') == '42000.000000E-0003'
     assert numbers.format_scientific(0.2, locale="ar_EG", numbering_system="default") == '2أس\u061c-1'
+    # Non-finite values have no exponent.
+    assert numbers.format_scientific(decimal.Decimal('Infinity'), locale='en_US') == '∞'
+    assert numbers.format_scientific(decimal.Decimal('-Infinity'), locale='en_US') == '-∞'
+    assert numbers.format_scientific(decimal.Decimal('NaN'), locale='en_US') == 'NaN'
 
 
 def test_default_scientific_format():

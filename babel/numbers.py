@@ -1495,8 +1495,9 @@ class NumberPattern:
         is_negative = int(value.is_signed())
         value = abs(value).normalize()
 
-        # Prepare scientific notation metadata.
-        if self.exp_prec:
+        # Prepare scientific notation metadata. Non-finite values have no
+        # exponent, so they are rendered like a normal number below.
+        if self.exp_prec and value.is_finite():
             value, exp, exp_sign = self.scientific_notation_elements(
                 value,
                 locale,
@@ -1528,7 +1529,7 @@ class NumberPattern:
             frac_prec = (frac_prec[0], max([frac_prec[1], get_decimal_precision(value)]))
 
         # Render scientific notation.
-        if self.exp_prec:
+        if self.exp_prec and value.is_finite():
             number = ''.join([
                 self._quantize_value(value, locale, frac_prec, group_separator, numbering_system=numbering_system),
                 get_exponential_symbol(locale, numbering_system=numbering_system),
